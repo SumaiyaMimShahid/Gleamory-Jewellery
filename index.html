@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Jewelry • Timeless Elegance</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">L</span>
+                <h1>Lumina</h1>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#" onclick="navigateTo('home')">Home</a>
+                <a href="#" onclick="navigateTo('shop')">Shop</a>
+                <a href="#" onclick="navigateTo('categories')">Collections</a>
+                <a href="#" onclick="navigateTo('about')">About</a>
+                <a href="#" onclick="navigateTo('contact')">Contact</a>
+            </div>
+
+            <div class="nav-icons">
+                <button onclick="toggleSearch()"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <button onclick="toggleCart()" class="cart-btn">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span id="cart-count" class="cart-count">0</span>
+                </button>
+                <button onclick="toggleMobileMenu()" class="mobile-menu-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu">
+            <a href="#" onclick="navigateTo('home');toggleMobileMenu()">Home</a>
+            <a href="#" onclick="navigateTo('shop');toggleMobileMenu()">Shop</a>
+            <a href="#" onclick="navigateTo('categories');toggleMobileMenu()">Collections</a>
+            <a href="#" onclick="navigateTo('about');toggleMobileMenu()">About</a>
+            <a href="#" onclick="navigateTo('contact');toggleMobileMenu()">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>Timeless Beauty</h2>
+            <p>Handcrafted jewelry that tells your story</p>
+            <div class="hero-buttons">
+                <button onclick="navigateTo('shop')" class="btn-primary">Shop Collection</button>
+                <button onclick="navigateTo('categories')" class="btn-secondary">Explore Collections</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="section categories-section">
+        <h2 class="section-title">Our Collections</h2>
+        <div class="categories-grid">
+            <div class="category-card" onclick="filterByCategory('necklace')">
+                <img src="https://picsum.photos/id/1015/600/600" alt="Necklaces">
+                <h3>Necklaces</h3>
+            </div>
+            <div class="category-card" onclick="filterByCategory('ring')">
+                <img src="https://picsum.photos/id/201/600/600" alt="Rings">
+                <h3>Rings</h3>
+            </div>
+            <div class="category-card" onclick="filterByCategory('earring')">
+                <img src="https://picsum.photos/id/301/600/600" alt="Earrings">
+                <h3>Earrings</h3>
+            </div>
+            <div class="category-card" onclick="filterByCategory('bracelet')">
+                <img src="https://picsum.photos/id/401/600/600" alt="Bracelets">
+                <h3>Bracelets</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="section shop-section">
+        <div class="shop-header">
+            <h2 class="section-title">Featured Jewelry</h2>
+            <div class="filters">
+                <button onclick="filterProducts('all')" id="filter-all" class="active">All</button>
+                <button onclick="filterProducts('gold')" id="filter-gold">Gold</button>
+                <button onclick="filterProducts('silver')" id="filter-silver">Silver</button>
+            </div>
+        </div>
+        <div id="products-grid" class="products-grid"></div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials">
+        <h2 class="section-title">What Our Clients Say</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p>"The craftsmanship is unmatched. My necklace arrived beautifully packaged."</p>
+                <div class="client-info">
+                    <strong>Sophia Laurent</strong>
+                    <span>Paris, France</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <p>"Bought an engagement ring here. The quality made the proposal magical."</p>
+                <div class="client-info">
+                    <strong>Michael Chen</strong>
+                    <span>New York, USA</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo">
+                    <span class="logo-icon">L</span>
+                    <h1>Lumina</h1>
+                </div>
+                <p>Crafting heirlooms since 2012.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a href="#">Necklaces</a>
+                <a href="#">Rings</a>
+                <a href="#">Earrings</a>
+                <a href="#">Bracelets</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="#">Our Story</a>
+                <a href="#">Care Guide</a>
+                <a href="#">Sustainability</a>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <div class="newsletter">
+                    <input type="email" id="newsletter-email" placeholder="Your email">
+                    <button onclick="subscribe()">Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Lumina Jewelry. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">×</span>
+            <div class="modal-body">
+                <div id="modal-image" class="modal-image"></div>
+                <div class="modal-info">
+                    <h3 id="modal-title"></h3>
+                    <p id="modal-price" class="price"></p>
+                    <p id="modal-description"></p>
+                    <button onclick="addCurrentToCart()" class="btn-primary add-to-cart-btn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button onclick="toggleCart()">×</button>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">$0</span>
+            </div>
+            <button onclick="checkout()" class="btn-primary checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/SumaiyaMimShahid/Gleamory-Jewellery.git
+git push -u origin main
